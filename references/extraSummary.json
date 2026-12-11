@@ -1,0 +1,11 @@
+{
+  "newPhotos": 300,
+  "matchedPhotos": 191,
+  "retainedPhotos": 86,
+  "retainedViews": 109,
+  "cardsWithNewViews": 55,
+  "labelSource": "SIFT RANSAC transfer",
+  "independentlyVerifiedLabels": false,
+  "activationFlag": "--extra-views",
+  "defaultEnabled": false
+}
