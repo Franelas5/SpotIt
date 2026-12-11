@@ -1,0 +1,31 @@
+# Python virtual environments
+.venv/
+.venv-mac/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS system files
+.DS_Store
+
+# Windows system files
+Thumbs.db
+
+# Environment variables and API keys
+.env
+.env.*
+
+# VS Code settings
+.vscode/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Model cache
+.cache/
+
+# Generated results
+results/
