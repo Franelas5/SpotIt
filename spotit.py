@@ -16,13 +16,13 @@ def imageFiles(folder):
     return sorted(p for p in Path(folder).iterdir() if p.is_file() and p.suffix.lower() in EXTENSIONS)
 
 
-def readImage(path):
+def readImage(path, maxSide=1000):
     image = cv2.imread(str(path))
     if image is None:
         raise ValueError('Cannot read ' + str(path))
     h, w = image.shape[:2]
-    if max(h, w) > 1000:
-        scale = 1000 / max(h, w)
+    if max(h, w) > maxSide:
+        scale = maxSide / max(h, w)
         image = cv2.resize(image, (round(w * scale), round(h * scale)))
     return image
 
@@ -193,6 +193,10 @@ def main():
     classes = classNames()
     original = loadOriginal(useExtra=args.extraViews) if args.tier in ('tier1','tier2','mixed') else []
     parks = loadTier3(classes['tier3']) if args.tier in ('tier3','mixed') else []
+    robust = None
+    if args.tier == 'tier2':
+        from tierTwo import TierTwoMatcher
+        robust = TierTwoMatcher(original)
     if args.tier == 'tier3' and not parks:
         parser.error('Add Tier 3 references')
     paths = imageFiles(args.folder)
@@ -205,10 +209,13 @@ def main():
         writer = csv.writer(f)
         writer.writerow(['ID', 'Class'])
         for path in paths:
-            image = readImage(path)
+            image = readImage(path, 1600 if robust else 1000)
             name, score = '', 0
             method = 'SIFT'
-            if original or parks:
+            if robust:
+                name, score = robust.predict(image)
+                method = 'SIFT NCC'
+            elif original or parks:
                 gray = grayscale(image)
                 pts, desc = features(gray)
                 name, score = originalPrediction(pts, desc, original, gray.shape, uniqueMatches=args.extraViews)

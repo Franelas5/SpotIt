@@ -28,4 +28,6 @@ Thumbs.db
 .cache/
 
 # Generated results
-results/
+results/*
+!results/LeeTier1.csv
+!results/LeeTier2.csv
